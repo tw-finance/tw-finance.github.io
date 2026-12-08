@@ -195,6 +195,7 @@ a { color:inherit; }
     </a>
     <nav class="header-nav">
       <a href="#coverage" class="active">Equity Research</a>
+      <a href="#ma">M&amp;A</a>
       <a href="#library">Models</a>
       <a href="#about">About</a>
       <a href="#contact">Contact</a>
@@ -207,7 +208,7 @@ a { color:inherit; }
     <div>
       <div class="hero-eyebrow">Equity Research · Intrinsic Valuation · Model Library</div>
       <h1>Equity Valuation and<br><em>Financial Modelling</em></h1>
-      <p class="hero-desc">Independent discounted cash flow models on large cap technology, semiconductor and healthcare names, with conservative, base and optimistic scenario switches, WACC builds and downloadable Excel files.</p>
+      <p class="hero-desc">Independent discounted cash flow models on large cap technology, semiconductor and healthcare names, with conservative, base and optimistic scenario switches, WACC builds and downloadable Excel files, plus merger analysis covering ownership, contribution and accretion.</p>
     </div>
     <div class="hero-stats" id="hero-stats"></div>
   </div>
@@ -246,6 +247,59 @@ a { color:inherit; }
           </div>
         </div>
       </div>
+    </div>
+
+    <!-- ============ M&A analysis ============ -->
+    <div class="section-label section-gap" id="ma">
+      <span class="section-label-text">M&amp;A Analysis</span>
+      <span class="section-label-rule"></span>
+      <span class="section-label-count">1 model</span>
+    </div>
+    <div id="ma-cards">
+    <article class="card">
+      <div class="card-header">
+        <div>
+          <div class="tag-row"><span class="pill">Energy · Oil &amp; Gas E&amp;P</span><span class="date-tag">TSX: WCP · TSX: VRN</span></div>
+          <h2 class="card-title">Whitecap Resources and Veren: C$15 Billion All-Share Merger</h2>
+          <div class="card-intro">Offer C$9.83 · <span class="up">+39.2%</span> premium vs. C$7.06 share price · 1.05x exchange ratio · March 10, 2025</div>
+        </div>
+        <div class="card-right">
+          <div class="card-metric">+6.7%</div>
+          <div class="card-metric-sub">FFPS accretion · WCP</div>
+          <button class="expand-btn">View analysis <span class="arr">▼</span></button>
+        </div>
+      </div>
+      <div class="card-detail">
+        <div class="detail-line"><strong>Announced:</strong> March 10, 2025 · <strong>Closed:</strong> May 12, 2025 · <strong>Pricing:</strong> March 7, 2025 closes (WCP C$9.36, VRN C$7.06)</div>
+        <div class="block"><div class="block-title">Transaction Output</div>
+          <table class="data-table">
+            <tr><th>Metric</th><th class="num">Model</th><th class="num">Disclosed</th></tr>
+            <tr><td>Premium to last close</td><td class="num">39.2%</td><td class="num">39%</td></tr>
+            <tr><td>Veren EV / 2025 funds flow</td><td class="num">4.0x</td><td class="num">n/a</td></tr>
+            <tr><td>Former Veren shareholder ownership</td><td class="num">52.3%</td><td class="num">52%</td></tr>
+            <tr class="hl"><td>Whitecap funds flow / share accretion (pre-synergies)</td><td class="num">+6.7%</td><td class="num">~10%</td></tr>
+            <tr><td>Pro forma enterprise value</td><td class="num">C$14.9B</td><td class="num">~C$15B</td></tr>
+            <tr><td>Pro forma net debt / funds flow</td><td class="num">0.90x</td><td class="num">0.9x</td></tr>
+          </table>
+          <div class="table-note">2025 figures at US$70 WTI / C$2.00 AECO. Veren 2025 funds flow and capex derived as combined guidance less Whitecap.</div>
+        </div>
+        <div class="block"><div class="block-title">Key Takeaways</div>
+          <ul>
+            <li><strong>Accretive for Whitecap:</strong> funds flow per share +6.7% before synergies and +12.3% with C$200mm of annual synergies, while pro forma leverage stays at 0.9x.</li>
+            <li><strong>Veren holders got the better split:</strong> 52.3% ownership against 44.0% of pre-deal market value, plus a 67% dividend increase, though Veren also brought 73% of the combined net debt.</li>
+            <li><strong>Synergies cover under half the premium:</strong> C$200mm capitalized at 3.9x is about C$786mm, 46% of the C$1.7B premium paid; scale carries the rest.</li>
+          </ul>
+        </div>
+        <div class="block"><div class="block-title">Download</div>
+          <div class="model-grid"><div class="model-card">
+            <span class="pill">Excel Model (.xlsx)</span>
+            <h4>Whitecap / Veren Merger Model</h4>
+            <div class="facts"><div class="fact"><span>Exchange Ratio</span><b>1.05x</b></div><div class="fact"><span>Veren Ownership</span><b>52.3%</b></div><div class="fact"><span>Annual Synergies</span><b>C$200mm</b></div></div>
+            <div><a class="btn-dark" href="Whitecap%20Resources%20and%20Veren%20(TSX%20WCP)%20-%20Merger%20Model.xlsx" download>Download Model</a></div>
+          </div></div>
+        </div>
+      </div>
+    </article>
     </div>
 
     <!-- ============ Valuation model library ============ -->
@@ -300,7 +354,7 @@ a { color:inherit; }
       <div class="footer-tagline">Independent valuation work built to develop equity research and corporate finance modelling skills. For educational purposes only, not investment advice.</div>
     </div>
     <div class="footer-right">
-      Last updated: November 2026<br>
+      Last updated: December 2026<br>
       <a href="https://github.com/tw-finance">GitHub</a> · <a href="https://www.linkedin.com/in/tommywang2026" target="_blank" rel="noopener">LinkedIn</a>
     </div>
   </div>
@@ -425,7 +479,7 @@ const pct = (v, p) => { const x = (v / p - 1) * 100; return `<span class="${x >=
 const sectors = [...new Set(ENTRIES.map(e => e.sector))];
 let active = "All";
 
-$("hero-stats").innerHTML = [[ENTRIES.length, "Companies"], [ENTRIES.length + 1, "Models"], [1, "Equity Report"]]
+$("hero-stats").innerHTML = [[ENTRIES.length + 1, "Companies"], [ENTRIES.length + 2, "Models"], [1, "Equity Report"]]
   .map(([v, l]) => `<div class="hero-stat"><div class="hero-stat-val">${v}</div><div class="hero-stat-lbl">${l}</div></div>`).join("");
 
 $("filters").innerHTML = ["All", ...sectors].map(c =>
@@ -487,6 +541,9 @@ $("cards").addEventListener("click", e => {
   if (e.target.closest(".card-header")) e.target.closest(".card").classList.toggle("open");
 });
 render();
+$("ma-cards").addEventListener("click", e => {
+  if (e.target.closest(".card-header")) e.target.closest(".card").classList.toggle("open");
+});
 </script>
 </body>
 </html>
